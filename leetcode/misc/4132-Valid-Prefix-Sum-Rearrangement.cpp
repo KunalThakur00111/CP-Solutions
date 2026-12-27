@@ -26,30 +26,25 @@ vector<int> helper(vector<int>& nums,long long k){
         int n=nums.size();
         long long sum=accumulate(nums.begin(),nums.end(),0LL);
         if(sum<k) return nums;
-        multiset<long long> st;
-        long long org=k;
-        for(int i=0;i<n;i++) st.insert(nums[i]);
-        vector<int> ans,empty;
+        vector<int> empty;
         if(sum==k) return empty;
-        while(!st.empty()){
-            auto it=st.upper_bound(k);
-            if(it!=st.end()){
-                ans.push_back(*it);
-                st.erase(it);
-                for(auto& jt:st){
-                    ans.push_back(jt);
+        sort(nums.begin(),nums.end());
+        sum=0;
+        for(int i=0;i<n;i++){
+            sum+=nums[i];
+            if(sum==k){
+                sum-=nums[i];
+                swap(nums[i],nums[n-1]);
+                sum+=nums[i];
+                if(sum==k){
+                    swap(nums[0],nums[i]);
+                    sum-=nums[i];
+                    swap(nums[i],nums[n-1]);
+                    sum+=nums[i];
+                    if(sum==k) return empty;
                 }
-                return ans;
             }
-            it=st.lower_bound(k);
-            if(it==st.begin()){
-                return helper(nums,org);
-            }
-            it--;
-            ans.push_back(*it);
-            st.erase(it);
-            k-=ans.back();
         }
-        return ans;
+    return nums;
     }
 };
