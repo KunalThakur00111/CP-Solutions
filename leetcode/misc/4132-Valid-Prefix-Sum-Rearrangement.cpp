@@ -12,12 +12,14 @@ vector<int> helper(vector<int>& nums,long long k){
             swap(nums[i],nums[n-1]);
             sum+=nums[i];
             if(sum==k){
-                cout<<"yes\n";
-                return empty;
+                swap(nums[0],nums[i]);
+                sum-=nums[i];
+                swap(nums[i],nums[n-1]);
+                sum+=nums[i];
+                if(sum==k) return empty;
             }
         }
     }
-    cout<<"yes\n";
     return nums;
 }
     vector<int> rearrangeArray(vector<int>& nums, long long k) {
@@ -41,12 +43,6 @@ vector<int> helper(vector<int>& nums,long long k){
             }
             it=st.lower_bound(k);
             if(it==st.begin()){
-                if(org==5){
-                    if(n==5 && sum==7){
-                        swap(nums[0],nums[n-1]);
-                        return nums;
-                    }
-                }
                 return helper(nums,org);
             }
             it--;
